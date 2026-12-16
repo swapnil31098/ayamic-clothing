@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AYAMIK — Contemporary & Festive Women's Wear | Godhra</title>
+  <meta name="description" content="Explore contemporary kurtis, festive sarees, Indo-Western co-ords, and bridal edits at AYAMIK, Gaurav Path, Godhra." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar" id="announcementBar">
+    New Festive & Everyday Collection Now In-Store • Free Delivery in Godhra
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo" id="brandName">AYAMIK</a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary Navigation">
+        <a href="#collections" class="nav-link">Collections</a>
+        <a href="#new-arrivals" class="nav-link">New Arrivals</a>
+        <a href="#experience" class="nav-link">Store Experience</a>
+        <a href="#visit" class="nav-link">Visit Store</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="store-status-pill" id="storeStatusPill">
+          <span class="status-dot"></span>
+          <span id="storeStatusText">Open Daily</span>
+        </span>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#collections" class="mobile-nav-link">Collections</a>
+      <a href="#new-arrivals" class="mobile-nav-link">New Arrivals</a>
+      <a href="#experience" class="mobile-nav-link">Store Experience</a>
+      <a href="#visit" class="mobile-nav-link">Visit & Contact</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow" id="storeTagline">Contemporary & Festive Women’s Wear</p>
+          <h1 class="hero-title" id="heroHeadline">Effortless Elegance for Every Celebration & Everyday Moment</h1>
+          <p class="hero-subtitle" id="heroSubheadline">
+            Curated ethnic suits, handloom drapes, and modern Indo-Western silhouettes crafted for comfort and grace in the heart of Godhra.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#collections" class="btn btn-primary" id="heroCtaBtn">Explore Collection</a>
+            <a href="https://wa.me/919429300003?text=Hi%20AYAMIK!%20I%27d%20like%20to%20know%20about%20your%20latest%20collections." target="_blank" rel="noopener" class="btn btn-outline" id="heroWhatsappBtn">
+              Chat on WhatsApp
+            </a>
+          </div>
+          <div class="hero-highlights">
+            <span>9:30 AM – 9:30 PM Daily</span>
+            <span>•</span>
+            <span>Home Delivery Available</span>
+            <span>•</span>
+            <span>Free Store Parking</span>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-image-frame">
+            <img
+              id="heroImage"
+              src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=900&q=80"
+              alt="AYAMIK Festive & Contemporary Women's Wear"
+              loading="eager"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Cards Strip -->
+    <section class="category-strip-section">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <p class="eyebrow">Shop By Category</p>
+            <h2 class="section-title">Curated Wardrobe Edits</h2>
+          </div>
+        </div>
+        <div class="category-cards-grid" id="categoryCardsGrid">
+          <!-- Populated dynamically via app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Filterable Catalog -->
+    <section class="catalog-section" id="collections">
+      <div class="container">
+        <div class="catalog-header">
+          <div>
+            <p class="eyebrow">The Lookbook</p>
+            <h2 class="section-title">Explore Our Collection</h2>
+          </div>
+
+          <!-- Filter Controls -->
+          <div class="filter-controls">
+            <div class="filter-pills" id="categoryFilterPills" role="tablist" aria-label="Filter by Category">
+              <button class="filter-pill active" data-category="all">All Outfits</button>
+            </div>
+
+            <div class="filter-secondary">
+              <label for="sizeFilter" class="sr-only">Filter by Size</label>
+              <select id="sizeFilter" class="size-select">
+                <option value="all">All Sizes</option>
+                <option value="XS">Size: XS</option>
+                <option value="S">Size: S</option>
+                <option value="M">Size: M</option>
+                <option value="L">Size: L</option>
+                <option value="XL">Size: XL</option>
+                <option value="XXL">Size: XXL</option>
+                <option value="Free Size">Free Size</option>
+              </select>
+
+              <label class="stock-toggle">
+                <input type="checkbox" id="inStockOnly" checked />
+                <span>In Stock Only</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="product-grid" id="productGrid">
+          <!-- Populated dynamically via app.js -->
+        </div>
+
+        <div class="empty-state hidden" id="emptyState">
+          <p>No outfits match the selected category or size filter.</p>
+          <button class="btn btn-outline" id="resetFiltersBtn">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dynamic Lookbook Banner (From Sanity lookbookBanner) -->
+    <section class="lookbook-banner-section hidden" id="lookbookBannerSection">
+      <div class="container">
+        <div class="lookbook-banner-card">
+          <div class="lookbook-banner-content">
+            <p class="eyebrow">Featured Edit</p>
+            <h2 id="bannerTitle">The Festive & Wedding Guest Edit</h2>
+            <p id="bannerSubtitle">Handpicked silhouettes in rich silks, organza, and delicate zari work.</p>
+            <button class="btn btn-primary" id="bannerCtaBtn">Browse Edit</button>
+          </div>
+          <div class="lookbook-banner-media">
+            <img id="bannerImage" src="" alt="Featured Lookbook Edit" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- New Arrivals Highlight -->
+    <section class="new-arrivals-section" id="new-arrivals">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <p class="eyebrow">Fresh In-Store</p>
+            <h2 class="section-title">New Arrivals</h2>
+          </div>
+          <a href="#collections" class="text-link">View Full Catalog →</a>
+        </div>
+        <div class="product-grid" id="newArrivalsGrid">
+          <!-- Populated dynamically via app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Store Experience & Amenities -->
+    <section class="experience-section" id="experience">
+      <div class="container">
+        <div class="section-header-center">
+          <p class="eyebrow">Why Shop At AYAMIK</p>
+          <h2 class="section-title">A Thoughtful Boutique Experience</h2>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <span class="feature-number">01</span>
+            <h3>Curated Fabrics & Fits</h3>
+            <p>From breathable Jaipuri cottons for daily wear to statement festive drapes, every piece is hand-selected for finish and comfort.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-number">02</span>
+            <h3>Instant WhatsApp Ordering</h3>
+            <p>See an outfit you love? Reserve your size or request live fabric videos directly on WhatsApp with a single tap.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-number">03</span>
+            <h3>Local Delivery & Easy Parking</h3>
+            <p>Enjoy convenient home delivery across Godhra or visit our Gaurav Path showroom with dedicated free parking and seamless digital payments.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visit & Contact Section -->
+    <section class="visit-section" id="visit">
+      <div class="container visit-grid">
+        <div class="visit-info">
+          <p class="eyebrow">Visit Our Showroom</p>
+          <h2 class="section-title">AYAMIK — Godhra</h2>
+          <p class="visit-address" id="storeAddress">
+            Gaurav Path, Gandhi Nagar, Kalal Darwaja, Godhra, Gujarat
+          </p>
+
+          <ul class="visit-details-list">
+            <li>
+              <strong>Store Hours:</strong>
+              <span id="storeHoursText">Open Daily • 9:30 AM – 9:30 PM</span>
+            </li>
+            <li>
+              <strong>Phone / WhatsApp:</strong>
+              <a href="tel:+919429300003" id="storePhoneLink">+91 94293 00003</a>
+            </li>
+            <li>
+              <strong>Amenities:</strong>
+              <span>Home Delivery • Free Street & Lot Parking • UPI / Card / NFC Payments</span>
+            </li>
+          </ul>
+
+          <div class="visit-actions">
+            <a href="https://maps.app.goo.gl/cy1XVCk8KAxm2gvWA" target="_blank" rel="noopener" class="btn btn-primary" id="mapsLinkBtn">
+              Open in Google Maps
+            </a>
+            <a href="https://wa.me/919429300003" target="_blank" rel="noopener" class="btn btn-outline" id="visitWhatsappBtn">
+              Message on WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- Custom / Bulk / Styling Inquiry Form (Web3Forms) -->
+        <div class="inquiry-card">
+          <h3>Styling & Custom Inquiry</h3>
+          <p class="inquiry-subtext">Looking for a specific size, festive ensemble, or bulk gifting? Drop a note and our team will reach out.</p>
+
+          <form id="inquiryForm" class="inquiry-form">
+            <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY" />
+            <input type="hidden" name="subject" value="New Website Inquiry — AYAMIK Clothing Store" />
+
+            <div class="form-group">
+              <label for="custName">Your Name</label>
+              <input type="text" id="custName" name="name" placeholder="Enter your name" required />
+            </div>
+
+            <div class="form-group">
+              <label for="custPhone">Phone / WhatsApp Number</label>
+              <input type="tel" id="custPhone" name="phone" placeholder="+91 98XXX XXXXX" required />
+            </div>
+
+            <div class="form-group">
+              <label for="custInterest">What are you looking for?</label>
+              <select id="custInterest" name="interest">
+                <option value="Ethnic Wear / Kurti Sets">Ethnic Wear / Kurti Sets</option>
+                <option value="Sarees & Drapes">Sarees & Drapes</option>
+                <option value="Indo-Western / Co-ords">Indo-Western / Co-ords</option>
+                <option value="Festive / Bridal Wear">Festive / Bridal Wear</option>
+                <option value="Store Visit / Other">Store Visit / Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="custMessage">Message (Optional)</label>
+              <textarea id="custMessage" name="message" rows="3" placeholder="Mention preferred size, occasion, or outfit code..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full" id="formSubmitBtn">Send Inquiry</button>
+            <p class="form-feedback" id="formFeedback" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <span class="footer-brand">AYAMIK</span>
+        <p class="footer-copy">Gaurav Path, Kalal Darwaja, Godhra • Women's Contemporary & Festive Boutique</p>
+      </div>
+      <div class="footer-links">
+        <a href="#collections">Collections</a>
+        <a href="#new-arrivals">New Arrivals</a>
+        <a href="https://maps.app.goo.gl/cy1XVCk8KAxm2gvWA" target="_blank" rel="noopener">Directions</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Outfit Quick-View Modal / Mobile Drawer -->
+  <div class="modal-backdrop hidden" id="productModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <button class="modal-close-btn" id="modalCloseBtn" aria-label="Close outfit details">×</button>
+
+      <div class="modal-body">
+        <div class="modal-gallery">
+          <div class="modal-main-image">
+            <img id="modalMainImg" src="" alt="" />
+          </div>
+          <div class="modal-thumbnails" id="modalThumbnails"></div>
+        </div>
+
+        <div class="modal-details">
+          <div class="modal-meta-top">
+            <span class="modal-category" id="modalCategory">Ethnic Wear</span>
+            <span class="modal-sku" id="modalSku">Code: AYM-101</span>
+          </div>
+
+          <h2 class="modal-title" id="modalTitle">Outfit Title</h2>
+          <p class="modal-price" id="modalPrice">₹2,499</p>
+
+          <div class="modal-specs">
+            <div class="spec-row" id="modalFabricRow">
+              <span class="spec-label">Fabric</span>
+              <span class="spec-value" id="modalFabric">Pure Mulmul Cotton</span>
+            </div>
+            <div class="spec-row" id="modalOccasionRow">
+              <span class="spec-label">Occasion</span>
+              <span class="spec-value" id="modalOccasion">Festive</span>
+            </div>
+          </div>
+
+          <div class="modal-size-picker" id="modalSizeSection">
+            <p class="spec-label">Select Size for Inquiry</p>
+            <div class="size-chips" id="modalSizeChips"></div>
+          </div>
+
+          <p class="modal-notes" id="modalNotes"></p>
+
+          <div class="modal-cta-stack">
+            <a href="#" target="_blank" rel="noopener" class="btn btn-whatsapp btn-full" id="modalWhatsappBtn">
+              Enquire / Order on WhatsApp
+            </a>
+            <button type="button" class="btn btn-outline btn-full" id="copyOutfitLinkBtn">
+              Copy Outfit Link
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

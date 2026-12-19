@@ -30,7 +30,7 @@ const FALLBACK_DATA = {
       slug: 'ethnic-wear',
       description: 'Kurti sets, Anarkalis & straight suits',
       coverImageUrl:
-        'https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=700&q=80',
+        'https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=700&q=80',
     },
     {
       _id: 'cat-sarees',
@@ -141,6 +141,7 @@ let state = {
   banner: null,
   activeCategory: 'all',
   activeSize: 'all',
+  searchQuery: '',
   inStockOnly: true,
   selectedProduct: null,
   selectedSize: null,
@@ -154,6 +155,7 @@ const GROQ_QUERY = `{
     heroHeadline,
     heroSubheadline,
     "heroImageUrl": heroImage.asset->url,
+    "heroSlides": heroSlides[].asset->url,
     heroCtaLabel,
     whatsappNumber,
     address,
@@ -261,21 +263,56 @@ function renderSettings() {
   document.getElementById('announcementBar').textContent = s.announcementText || '';
   document.getElementById('heroHeadline').textContent = s.heroHeadline || '';
   document.getElementById('heroSubheadline').textContent = s.heroSubheadline || '';
-  document.getElementById('heroCtaBtn').textContent = s.heroCtaLabel || 'Explore Collection';
+  const heroCta = document.getElementById('heroCtaBtn');
+  if (heroCta) heroCta.textContent = s.heroCtaLabel || 'Explore Collection';
 
-  if (s.heroImageUrl) {
-    document.getElementById('heroImage').src = `${s.heroImageUrl}?w=1000&auto=format`;
+  const slideshow = document.getElementById('heroSlideshow');
+  const extraSlides = Array.isArray(s.heroSlides) ? s.heroSlides.filter(Boolean) : [];
+  if (slideshow && extraSlides.length > 0) {
+    const allSlides = [s.heroImageUrl, ...extraSlides].filter(Boolean);
+    const storeTitle = s.storeName || 'AYAMIK';
+    slideshow.innerHTML = allSlides
+      .map(
+        (url, idx) => `
+          <img
+            ${idx === 0 ? 'id="heroImage"' : ''}
+            class="hero-slide ${idx === 0 ? 'active' : ''}"
+            src="${url}?w=1400&auto=format&q=85"
+            alt="${storeTitle} Collection Slide ${idx + 1}"
+            loading="${idx === 0 ? 'eager' : 'lazy'}"
+          />
+        `
+      )
+      .join('');
+    heroSlideIndex = 0;
+  } else if (s.heroImageUrl) {
+    const heroImg = document.getElementById('heroImage');
+    if (heroImg) heroImg.src = `${s.heroImageUrl}?w=1400&auto=format&q=85`;
   }
 
   document.getElementById('storeAddress').textContent = s.address || '';
   document.getElementById('storeHoursText').textContent = s.openingHours || '';
 
   const generalWa = buildWhatsappUrl(`Hi ${s.storeName || 'AYAMIK'}! I'd like to explore your latest outfits.`);
-  document.getElementById('heroWhatsappBtn').href = generalWa;
-  document.getElementById('visitWhatsappBtn').href = generalWa;
+  const heroWa = document.getElementById('heroWhatsappBtn');
+  if (heroWa) heroWa.href = generalWa;
+  const visitWa = document.getElementById('visitWhatsappBtn');
+  if (visitWa) visitWa.href = generalWa;
+  const floatingWa = document.getElementById('floatingWhatsappBtn');
+  if (floatingWa) floatingWa.href = generalWa;
 
-  if (s.googleMapsUrl) {
-    document.getElementById('mapsLinkBtn').href = s.googleMapsUrl;
+  const mapsBtn = document.getElementById('mapsLinkBtn');
+  if (mapsBtn && s.googleMapsUrl) {
+    mapsBtn.href = s.googleMapsUrl;
+  }
+
+  const mapFrame = document.getElementById('storeMapFrame');
+  if (mapFrame && (s.storeName || s.address)) {
+    const query = encodeURIComponent(`${s.storeName || 'AYAMIK'} ${s.address || 'Godhra, Gujarat'}`);
+    const nextSrc = `https://www.google.com/maps?q=${query}&output=embed`;
+    if (mapFrame.getAttribute('src') !== nextSrc) {
+      mapFrame.src = nextSrc;
+    }
   }
 }
 
@@ -329,7 +366,7 @@ function setCategoryFilter(slug) {
 function createProductCardHTML(product) {
   const primaryImg =
     (product.imageUrls && product.imageUrls[0]) ||
-    'https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=700&q=80';
+    'https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=700&q=80';
 
   let badgeHTML = '';
   if (product.inStock === false) {
@@ -369,6 +406,8 @@ function renderCatalog() {
   const grid = document.getElementById('productGrid');
   const emptyState = document.getElementById('emptyState');
 
+  const query = state.searchQuery.trim().toLowerCase();
+
   const filtered = state.products.filter((item) => {
     if (state.activeCategory !== 'all' && item.categorySlug !== state.activeCategory) {
       return false;
@@ -379,6 +418,19 @@ function renderCatalog() {
     if (state.activeSize !== 'all') {
       const sizes = item.availableSizes || [];
       if (!sizes.includes(state.activeSize)) return false;
+    }
+    if (query) {
+      const searchable = [
+        item.title,
+        item.sku,
+        item.fabric,
+        item.categoryTitle,
+        item.occasion,
+      ]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase();
+      if (!searchable.includes(query)) return false;
     }
     return true;
   });
@@ -396,8 +448,9 @@ function renderCatalog() {
 
 function renderNewArrivals() {
   const grid = document.getElementById('newArrivalsGrid');
-  const arrivals = state.products.filter((p) => p.isNewArrival).slice(0, 4);
-  const itemsToShow = arrivals.length > 0 ? arrivals : state.products.slice(0, 4);
+  const inStockProducts = state.products.filter((p) => p.inStock !== false);
+  const arrivals = inStockProducts.filter((p) => p.isNewArrival).slice(0, 4);
+  const itemsToShow = arrivals.length > 0 ? arrivals : inStockProducts.slice(0, 4);
 
   grid.innerHTML = itemsToShow.map(createProductCardHTML).join('');
   attachProductCardListeners(grid);
@@ -459,7 +512,7 @@ function openProductModal(product) {
   const images =
     product.imageUrls && product.imageUrls.length > 0
       ? product.imageUrls
-      : ['https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=800&q=80'];
+      : ['https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=800&q=80'];
 
   const mainImg = document.getElementById('modalMainImg');
   mainImg.src = images[0];
@@ -528,6 +581,20 @@ function closeProductModal() {
   history.replaceState(null, '', window.location.pathname + window.location.search);
 }
 
+function openInquiryModal() {
+  const modal = document.getElementById('inquiryModal');
+  if (!modal) return;
+  modal.classList.remove('hidden');
+  modal.setAttribute('aria-hidden', 'false');
+}
+
+function closeInquiryModal() {
+  const modal = document.getElementById('inquiryModal');
+  if (!modal) return;
+  modal.classList.add('hidden');
+  modal.setAttribute('aria-hidden', 'true');
+}
+
 function checkDeepLinkHash() {
   const hash = window.location.hash;
   if (hash.startsWith('#product=')) {
@@ -550,22 +617,23 @@ function initEventListeners() {
   });
 
   // Catalog Filters
-  document.getElementById('sizeFilter').addEventListener('change', (e) => {
-    state.activeSize = e.target.value;
+  document.getElementById('searchInput').addEventListener('input', (e) => {
+    state.searchQuery = e.target.value;
     renderCatalog();
   });
 
-  document.getElementById('inStockOnly').addEventListener('change', (e) => {
-    state.inStockOnly = e.target.checked;
+  document.getElementById('sizeFilter').addEventListener('change', (e) => {
+    state.activeSize = e.target.value;
     renderCatalog();
   });
 
   document.getElementById('resetFiltersBtn').addEventListener('click', () => {
     state.activeCategory = 'all';
     state.activeSize = 'all';
-    state.inStockOnly = false;
+    state.searchQuery = '';
+    state.inStockOnly = true;
+    document.getElementById('searchInput').value = '';
     document.getElementById('sizeFilter').value = 'all';
-    document.getElementById('inStockOnly').checked = false;
     renderCategories();
     renderCatalog();
   });
@@ -575,8 +643,23 @@ function initEventListeners() {
   document.getElementById('productModal').addEventListener('click', (e) => {
     if (e.target.id === 'productModal') closeProductModal();
   });
+
+  const openInquiryBtn = document.getElementById('openInquiryModalBtn');
+  if (openInquiryBtn) openInquiryBtn.addEventListener('click', openInquiryModal);
+  const closeInquiryBtn = document.getElementById('inquiryModalCloseBtn');
+  if (closeInquiryBtn) closeInquiryBtn.addEventListener('click', closeInquiryModal);
+  const inquiryModalEl = document.getElementById('inquiryModal');
+  if (inquiryModalEl) {
+    inquiryModalEl.addEventListener('click', (e) => {
+      if (e.target.id === 'inquiryModal') closeInquiryModal();
+    });
+  }
+
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeProductModal();
+    if (e.key === 'Escape') {
+      closeProductModal();
+      closeInquiryModal();
+    }
   });
 
   document.getElementById('copyOutfitLinkBtn').addEventListener('click', async () => {
@@ -632,9 +715,25 @@ function initEventListeners() {
   });
 }
 
+let heroSlideIndex = 0;
+let heroSlideshowTimer = null;
+
+function initHeroSlideshow() {
+  if (heroSlideshowTimer) return;
+  heroSlideshowTimer = setInterval(() => {
+    if (document.hidden) return;
+    const slides = document.querySelectorAll('#heroSlideshow .hero-slide');
+    if (slides.length <= 1) return;
+    slides[heroSlideIndex % slides.length].classList.remove('active');
+    heroSlideIndex = (heroSlideIndex + 1) % slides.length;
+    slides[heroSlideIndex].classList.add('active');
+  }, 3500);
+}
+
 async function init() {
   updateStoreOpenStatus();
   initEventListeners();
+  initHeroSlideshow();
   await fetchSanityData();
   renderSettings();
   renderCategories();
